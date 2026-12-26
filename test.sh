@@ -117,6 +117,9 @@ function check_git_diff() {
 
 check_gold 1 gold-recursive.txt       --recursive tests/{a,b} --cols=80
 check_gold 1 gold-exclude.txt         --exclude-lines '^#|  pad' tests/input-4-cr.txt tests/input-4-partial-cr.txt --cols=80
+check_gold 0 gold-exclude-all.txt     --exclude-lines 'text-align' tests/input-4-cr.txt tests/input-4-partial-cr.txt --cols=80
+check_gold 0 gold-exclude-same.txt    --exclude-lines 'text-align' tests/input-4-cr.txt tests/input-4-partial-cr.txt -s
+check_gold 0 gold-exclude-cr.txt      --exclude-lines '\r$' --strip-trailing-cr tests/input-4-cr.txt tests/input-5-cr.txt --cols=80
 check_gold 0 gold-dir.txt             tests/{a,b} --cols=80
 check_gold 1 gold-12.txt              tests/input-{1,2}.txt --cols=80
 check_gold 1 gold-12-t.txt            tests/input-{1,2}.txt --cols=80 --truncate
@@ -150,7 +153,7 @@ check_gold 1 gold-tabs-default.txt    tests/input-{8,9}.txt --cols=80
 check_gold 1 gold-tabs-4.txt          tests/input-{8,9}.txt --cols=80 --tabsize=4
 check_gold 2 gold-file-not-found.txt  tests/input-4.txt nonexistent_file
 check_gold 1 gold-strip-cr-off.txt    tests/input-4.txt tests/input-4-cr.txt --cols=80
-check_gold 1 gold-strip-cr-on.txt     tests/input-4.txt tests/input-4-cr.txt --cols=80 --strip-trailing-cr
+check_gold 0 gold-strip-cr-on.txt     tests/input-4.txt tests/input-4-cr.txt --cols=80 --strip-trailing-cr
 check_gold 1 gold-no-cr-indent        tests/input-4-cr.txt tests/input-4-partial-cr.txt --cols=80
 check_gold 1 gold-hide-cr-if-dos      tests/input-4-cr.txt tests/input-5-cr.txt --cols=80
 check_gold 1 gold-12-subcolors.txt    tests/input-{1,2}.txt --cols=80 --color-map='change:magenta,description:cyan_bold'
