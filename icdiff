@@ -954,9 +954,6 @@ def diff_files(options, a, b):
             if not re.search(options.matcher, line_b)
         ]
 
-    # Determine if a difference has been detected
-    diff_found = lines_a != lines_b or not cmp_perms(options, a, b)
-
     if options.no_bold:
         for key in color_mapping:
             color_mapping[key] = color_mapping[key].replace("_bold", "")
@@ -994,6 +991,19 @@ def diff_files(options, a, b):
                 sys.exit(EXIT_CODE_ERROR)
 
             color_mapping[category] = color
+
+    # Match exclusions against the original line endings before stripping CR.
+    if options.strip_trailing_cr:
+        lines_a = [line.replace("\r\n", "\n") for line in lines_a]
+        lines_b = [line.replace("\r\n", "\n") for line in lines_b]
+
+    diff_found = lines_a != lines_b or not cmp_perms(options, a, b)
+    if not diff_found and (options.matcher or options.strip_trailing_cr):
+        if options.report_identical_files and not options.no_headers:
+            codec_print(
+                "Files %s and %s are identical." % tuple(headers), options
+            )
+        return False
 
     if options.permissions:
         mode_a = os.lstat(a).st_mode

@@ -1,0 +1,1 @@
+Files tests/input-4-cr.txt and tests/input-4-partial-cr.txt are identical.
